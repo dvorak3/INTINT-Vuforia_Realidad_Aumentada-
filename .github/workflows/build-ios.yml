@@ -31,8 +31,17 @@ jobs:
           restore-keys: |
             Library-iOS-
 
-      # 3.5. Instalar Unity Editor mediante la nueva Unity CLI (recargando el PATH)
+      # 3.4. Cachear el editor de Unity instalado (ahorra ~3-10 min en cada run)
+      - name: Cache Unity Editor
+        id: cache-unity-editor
+        uses: actions/cache@v4
+        with:
+          path: /Applications/Unity/Hub/Editor/6000.6.6f1
+          key: unity-editor-6000.6.6f1-ios-arm64
+
+      # 3.5. Instalar Unity Editor solo si no está en caché
       - name: Install Unity Editor via Unity CLI
+        if: steps.cache-unity-editor.outputs.cache-hit != 'true'
         run: |
           curl -fsSL https://unity.com/install.sh | bash
           source ~/.bashrc 2>/dev/null || true
