@@ -39,7 +39,6 @@ jobs:
           export PATH="$HOME/.local/bin:$HOME/.unity/bin:$PATH"
           unity install 6000.6.6f1 --changeset d20c9ac777da --module ios --architecture arm64
 
-
       # 4. Exportar el proyecto de Xcode desde Unity mediante GameCI
       - name: Build Unity iOS Project
         uses: game-ci/unity-builder@v4
@@ -60,7 +59,7 @@ jobs:
           echo "Proyecto Xcode en: $XCODE_DIR"
           cd "$XCODE_DIR"
           
-          # Limpiar residuos previas
+          # Limpiar residuos previos
           rm -rf DerivedData build
           
           # Renombrar solo la app principal en el project.pbxproj para evitar conflictos con Vuforia y no alterar UnityFramework
@@ -68,14 +67,14 @@ jobs:
           
           xcodebuild -project Unity-iPhone.xcodeproj \
                      -scheme Unity-iPhone \
-                     -configuration Release \
+                     -configuration Debug \
                      -sdk iphoneos \
                      -derivedDataPath ./DerivedData \
                      CODE_SIGNING_ALLOWED=NO \
                      CODE_SIGNING_REQUIRED=NO \
                      CODE_SIGN_IDENTITY="" \
                      AD_HOC_CODE_SIGNING_ALLOWED=YES \
-                     clean build
+                     build
 
       # 6. Localizar el ejecutable .app, crear Payload y comprimir en .ipa
       - name: Generate .ipa file
