@@ -31,6 +31,12 @@ jobs:
           restore-keys: |
             Library-iOS-
 
+      # 3.5. Instalar Unity Editor mediante la nueva Unity CLI (soluciona el error de Unity Hub 4.x)
+      - name: Install Unity Editor via Unity CLI
+        run: |
+          curl -fsSL https://unity.com/install.sh | bash
+          unity install 6000.6.6f1 --changeset d20c9ac777da --module ios --architecture arm64
+
       # 4. Exportar el proyecto de Xcode desde Unity mediante GameCI
       - name: Build Unity iOS Project
         uses: game-ci/unity-builder@v4
@@ -42,7 +48,8 @@ jobs:
           targetPlatform: iOS
           buildName: AR_Practica6
           buildsPath: build/iOS
-# 5. Compilar el proyecto Xcode a ejecutable .app sin firma de desarrollador
+
+      # 5. Compilar el proyecto Xcode a ejecutable .app sin firma de desarrollador
       - name: Build Xcode Project (Unsigned)
         run: |
           XCODE_PROJ_PATH=$(find build/iOS -name "Unity-iPhone.xcodeproj" -type d | head -n 1)
