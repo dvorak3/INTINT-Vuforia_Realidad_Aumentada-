@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <QCARConfig>
   <Tracking>
+    <ImageTarget name="notas08" size="0.200000 0.123810" />
+    <ImageTarget name="notas07" size="0.200000 0.124814" />
+    <ImageTarget name="notas06" size="0.200000 0.126888" />
+    <ImageTarget name="notas05" size="0.200000 0.125561" />
+    <ImageTarget name="notas04" size="0.200000 0.069552" />
+    <ImageTarget name="notas03" size="0.200000 0.139940" />
+    <ImageTarget name="notas02" size="0.200000 0.138922" />
+    <ImageTarget name="notas01" size="0.200000 0.147321" />
     <ImageTarget name="pokemon" size="1.000000 1.406832" />
     <ImageTarget name="astronaut" size="1.000000 1.728516" />
   </Tracking>
